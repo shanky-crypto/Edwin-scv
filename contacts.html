@@ -197,9 +197,10 @@
 
             <h2>Send Me a Message</h2>
 
-            <form action="mailto:otienoedwin097@gmail.com"
-                  method="post"
-                  enctype="text/plain">
+            <form id="myForm"
+      action="mailto:otienoedwin097@gmail.com"
+      method="post"
+      enctype="text/plain">
 
                 <label>Enter your Name:</label>
 
@@ -257,7 +258,31 @@
     <footer>
         <p>© 2026 Edwin Otieno. All Rights Reserved.</p>
     </footer>
+<script>
 
+document.getElementById("myForm").addEventListener("submit", function(event) {
+
+    let name = document.querySelector('input[name="Name"]').value.trim();
+
+    let email = document.querySelector('input[name="Email"]').value.trim();
+
+    let subject = document.querySelector('input[name="Subject"]').value.trim();
+
+    let message = document.querySelector('textarea[name="Message"]').value.trim();
+
+
+    if (name === "" || email === "" || subject === "" || message === "") {
+
+        event.preventDefault();
+
+        alert("You have not entered all your details. Please fill in all the required fields.");
+
+    }
+
+});
+
+</script>
+    
 </body>
 </html>
 ```
