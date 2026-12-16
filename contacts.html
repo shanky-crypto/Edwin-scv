@@ -240,6 +240,7 @@
                 <br><br>
 
                 <button type="submit">Send</button>
+                <p id="formError" style="color: red; font-weight: bold;"></p>
 
             </form>
 
@@ -260,7 +261,6 @@
         <p>© 2026 Edwin Otieno. All Rights Reserved.</p>
     </footer>
 <script>
-
 document.getElementById("myForm").addEventListener("submit", function(event) {
 
     let name = document.querySelector('input[name="Name"]').value.trim();
@@ -271,12 +271,31 @@ document.getElementById("myForm").addEventListener("submit", function(event) {
 
     let message = document.querySelector('textarea[name="Message"]').value.trim();
 
+    let missingFields = [];
 
-    if (name === "" || email === "" || subject === "" || message === "") {
+    if (name === "") {
+        missingFields.push("Name");
+    }
+
+    if (email === "") {
+        missingFields.push("Email address");
+    }
+
+    if (subject === "") {
+        missingFields.push("Message subject");
+    }
+
+    if (message === "") {
+        missingFields.push("Message");
+    }
+
+    if (missingFields.length > 0) {
 
         event.preventDefault();
 
-        alert("You have not entered all your details. Please fill in all the required fields.");
+        document.getElementById("formError").innerHTML =
+            "Please enter the following details:<br>" +
+            missingFields.join("<br>");
 
     }
 
