@@ -209,6 +209,7 @@
                        name="Name"
                        placeholder="Enter your name"
                        required>
+                <small id="nameError" class="error-message"></small>
 
                 <label>E-mail address:</label>
 
@@ -216,6 +217,7 @@
                        name="Email"
                        placeholder="Enter your email"
                        required>
+                <small id="emailError" class="error-message"></small>
 
                 <label>Message Subject:</label>
 
@@ -223,6 +225,7 @@
                        name="Subject"
                        placeholder="Enter message subject"
                        required>
+                <small id="subjectError" class="error-message"></small>
 
                 <label>Enter your message:</label>
 
@@ -230,6 +233,7 @@
                           rows="7"
                           placeholder="Write your message here..."
                           required></textarea>
+                <small id="messageError" class="error-message"></small>
 
                 <input type="checkbox"
                        name="Copy"
@@ -240,8 +244,7 @@
                 <br><br>
 
                 <button type="submit">Send</button>
-                <p id="formError" style="color: red; font-weight: bold;"></p>
-
+                
             </form>
 
         </section>
@@ -260,49 +263,57 @@
     <footer>
         <p>© 2026 Edwin Otieno. All Rights Reserved.</p>
     </footer>
-<script>
-document.getElementById("myForm").addEventListener("submit", function(event) {
+   <script>
+const form = document.getElementById("myForm");
 
-    let name = document.querySelector('input[name="Name"]').value.trim();
-
-    let email = document.querySelector('input[name="Email"]').value.trim();
-
-    let subject = document.querySelector('input[name="Subject"]').value.trim();
-
-    let message = document.querySelector('textarea[name="Message"]').value.trim();
-
-    let missingFields = [];
-
-    if (name === "") {
-        missingFields.push("Name");
+const fields = [
+    {
+        input: document.querySelector('input[name="Name"]'),
+        error: document.getElementById("nameError")
+    },
+    {
+        input: document.querySelector('input[name="Email"]'),
+        error: document.getElementById("emailError")
+    },
+    {
+        input: document.querySelector('input[name="Subject"]'),
+        error: document.getElementById("subjectError")
+    },
+    {
+        input: document.querySelector('textarea[name="Message"]'),
+        error: document.getElementById("messageError")
     }
+];
 
-    if (email === "") {
-        missingFields.push("Email address");
-    }
+form.addEventListener("submit", function(event) {
+    let isValid = true;
 
-    if (subject === "") {
-        missingFields.push("Message subject");
-    }
+    fields.forEach(function(field) {
+        field.error.textContent = "";
+        field.input.classList.remove("input-error");
 
-    if (message === "") {
-        missingFields.push("Message");
-    }
+        if (field.input.value.trim() === "") {
+            field.error.textContent = "This field is required.";
+            field.input.classList.add("input-error");
+            isValid = false;
+        }
+    });
 
-    if (missingFields.length > 0) {
-
+    if (!isValid) {
         event.preventDefault();
-
-        document.getElementById("formError").innerHTML =
-            "Please enter the following details:<br>" +
-            missingFields.join("<br>");
-
     }
-
 });
 
+// Clear the error when the user starts typing
+fields.forEach(function(field) {
+    field.input.addEventListener("input", function() {
+        if (field.input.value.trim() !== "") {
+            field.error.textContent = "";
+            field.input.classList.remove("input-error");
+        }
+    });
+});
 </script>
-    
 </body>
 </html>
 ```
